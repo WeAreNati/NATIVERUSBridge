@@ -33,13 +33,16 @@ export const checkCode = async (provider: Eip1193Provider): Promise<CheckResult[
   const entries = [REGISTRY.natiToken, REGISTRY.natiProxy, REGISTRY.verusDelegator];
   return Promise.all(entries.map(async (entry) => {
     const code = (await provider.request({ method: 'eth_getCode', params: [entry.address, 'latest'] })) as string;
-    const label = `${entry.name} code is unchanged`;
+    const upgradeable = entry.address === REGISTRY.verusDelegator.address;
+    const label = upgradeable ? `${entry.name} address and code match` : `${entry.name} code is unchanged`;
     if (!code || code === '0x') {
       return result(`code:${entry.address}`, label, true, 'fail', `No contract exists at ${entry.address} on this network.`);
     }
     const hash = keccak256(code);
     return hash === entry.codeHash
-      ? result(`code:${entry.address}`, label, true, 'pass', `keccak256 ${hash.slice(0, 10)}… matches`)
+      ? result(`code:${entry.address}`, label, true, 'pass', upgradeable
+        ? `keccak256 ${hash.slice(0, 10)}… matches. Its logic can be upgraded by Verus notary vote, which this check does not detect.`
+        : `keccak256 ${hash.slice(0, 10)}… matches`)
       : result(`code:${entry.address}`, label, true, 'fail', `Code hash ${hash} does not match the registry.`);
   }));
 };

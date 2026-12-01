@@ -25,7 +25,7 @@
   <main class="wrap narrow page">
     <p class="eyebrow">How it works</p>
     <h1>From Ethereum to Verus and back</h1>
-    <p class="lead">The Verus-Ethereum bridge is non-custodial and run by the Verus network itself. No company or person holds the funds: Verus notaries, each running a Verus node and the Verus Bridgekeeper, which reads Ethereum through an RPC provider such as Infura, must agree before anything moves. NATI uses that bridge through one small extra contract, the NATI proxy.</p>
+    <p class="lead">The Verus-Ethereum bridge is non-custodial and run by the Verus network itself. No company or person holds the funds: Verus notaries, each running a Verus node and the Verus Bridgekeeper, which reads Ethereum through an RPC provider such as Infura, must agree before anything moves. The bridge contract on Ethereum is upgradeable, and upgrades happen by notary vote. NATI uses that bridge through one small extra contract, the NATI proxy.</p>
 
     <h2 id="why-proxy">Why NATI needs a proxy</h2>
     <p>Verus limits every currency to a total supply of 50 billion coins (<a href="https://github.com/VerusCoin/VerusCoin/blob/master/src/komodo_globals.h#L64" rel="noopener"><code>MAX_SUPPLY</code> in the Verus source</a>). NATI has a supply of around 33 trillion, which is far too large to map one to one.</p>
@@ -70,9 +70,9 @@
     <h3>What if my transaction fails?</h3>
     <p>A failed transaction changes nothing except the gas you paid. Your NATI stays in your wallet. The site estimates each transaction first, so a call that would fail is not sent.</p>
     <h3>What does non-custodial mean here?</h3>
-    <p>Nobody holds your tokens for you. Your NATI is locked in the NATI proxy, which has no owner and no admin functions, and the bridged side is held by the Verus bridge contract, which acts only when Verus notaries reach consensus. You still rely on the notaries as a group, and on the contracts working as written, so non-custodial does not mean risk-free.</p>
+    <p>Nobody holds your tokens for you. Your NATI is locked in the NATI proxy, which has no owner and no admin functions, and the bridged side is held by the Verus bridge contract, which acts only when Verus notaries reach consensus and is upgraded only by their vote. You still rely on the notaries as a group, and on the contracts working as written, so non-custodial does not mean risk-free.</p>
     <h3>Can anyone stop the bridge?</h3>
-    <p>Nobody can pause or change the NATI proxy. The Verus bridge it sends into is run by Verus notaries and can be paused, for example during an upgrade. If the bridge reports an error, check the Verus community channels before trying again.</p>
+    <p>Nobody can pause or change the NATI proxy: its code is fixed forever. The Verus bridge it sends into is different. Verus notaries can upgrade it by vote, and it can be offline while an upgrade happens. If the bridge reports an error, check the Verus community channels before trying again.</p>
     <h3>Where can I learn more about Verus?</h3>
     <p>The community wiki explains <a href="https://wiki.autobb.app/concepts/bridge-and-crosschain/" rel="noopener">the Verus-Ethereum bridge</a>, <a href="https://wiki.autobb.app/concepts/identity-system/" rel="noopener">VerusIDs and addresses</a>, and <a href="https://wiki.autobb.app/getting-started/installation/" rel="noopener">how to install a Verus wallet</a>.</p>
   </main>
