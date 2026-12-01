@@ -28,12 +28,25 @@
       <div>
         <p class="eyebrow">Non-custodial · Ethereum → Verus</p>
         <h1>Bridge NATI to Verus</h1>
-        <p class="lead">A non-custodial bridge from Ethereum to Verus, where NATI becomes NATI.vETH. No company or person holds your tokens. Your NATI is locked in a public contract that has no owner and can never be changed. The Verus bridge it crosses is run by Verus notaries: they must reach consensus before anything moves, and the bridge is only upgraded by their vote.</p>
+        <p class="lead">A non-custodial bridge from Ethereum to Verus, where NATI becomes NATI.vETH. No company or person holds your tokens: your NATI is locked in a public contract with no owner, and Verus notaries must reach consensus before anything moves.</p>
         <ul class="facts">
           <li>10,000 NATI becomes 1 NATI.vETH, and the same rate applies on the way back.</li>
           <li>0.003 ETH bridge fee plus Ethereum gas.</li>
           <li>Every contract is checked on-chain before your wallet opens.</li>
         </ul>
+        <div class="contract-pair" aria-label="The two contracts your NATI passes through">
+          <div>
+            <span class="eyebrow">Holds your NATI</span>
+            <strong>NATI proxy</strong>
+            <span>No owner. Its code can never change.</span>
+          </div>
+          <div>
+            <span class="eyebrow">Carries it to Verus</span>
+            <strong>Verus bridge</strong>
+            <span>Run by Verus notaries. Upgraded only by their vote.</span>
+          </div>
+        </div>
+        <p class="pair-link"><a href="/verify#contracts">Check both contracts →</a></p>
       </div>
       <div id="bridge"><noscript><p class="alert">The bridge needs JavaScript. You can also <a href="/diy">bridge by hand on Etherscan</a>.</p></noscript></div>
     </div>
