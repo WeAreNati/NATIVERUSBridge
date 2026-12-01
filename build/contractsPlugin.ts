@@ -21,6 +21,23 @@ const BANNER = `
   NATI proxy (you call this): ${REGISTRY.natiProxy.address}
 `;
 
+/** Placeholders HTML pages may use. Filled from the registry so no page hard-codes an address. */
+export const htmlTokens = (): Record<string, string> => ({
+  '{{natiToken}}': REGISTRY.natiToken.address,
+  '{{natiProxy}}': REGISTRY.natiProxy.address,
+  '{{natiProxyShort}}': `${REGISTRY.natiProxy.address.slice(0, 6)}…`,
+  '{{verusDelegator}}': REGISTRY.verusDelegator.address,
+  '{{natiVethIaddress}}': REGISTRY.natiVeth.iaddress
+});
+
+const fillTokens = (html: string, page: string): string => {
+  let out = html;
+  for (const [token, value] of Object.entries(htmlTokens())) out = out.split(token).join(value);
+  const leftover = /\{\{[^}]*\}\}/.exec(out);
+  if (leftover) throw new Error(`${page}: unknown placeholder ${leftover[0]}`);
+  return out;
+};
+
 export const contractsPlugin = (): Plugin => {
   const registryJson = readFileSync(registryPath, 'utf8');
   // </script> inside a data block would end it early; escape every "<".
@@ -30,7 +47,8 @@ export const contractsPlugin = (): Plugin => {
     name: 'nati-contracts',
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(source, context) {
+        const html = fillTokens(source, context.filename);
         const tags: HtmlTagDescriptor[] = [
           ...metadataEntries().map(([name, content]): HtmlTagDescriptor => ({
             tag: 'meta',

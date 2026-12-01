@@ -31,12 +31,12 @@
     <div class="table-scroll" id="contract-table"></div>
 
     <h2 id="live">Live checks</h2>
-    <p>Your browser runs these checks right now, against a public Ethereum node and the Verus API. The bridge runs the same checks through your wallet before every send.</p>
+    <p>Your browser runs these checks right now, against a public Ethereum node and the Verus API. Before every send, the bridge runs the network, code and Verus checks again through your wallet.</p>
     <ul class="checks" id="live-checks"><li class="check warn"><span class="mark">…</span><span><strong>Running checks…</strong></span></li></ul>
     <div id="backing"></div>
 
     <h2 id="inspect">Check with Inspect</h2>
-    <p>The contract list is also written into the hidden part of every page on this site, the <code>&lt;head&gt;</code>. It is generated from the same file the site’s code is built from. If someone altered the page, the site notices and refuses to send.</p>
+    <p>The contract list is also written into the hidden part of every page on this site, the <code>&lt;head&gt;</code>. It is generated from the same file the site’s code is built from. If the list in the page and the app’s own copy ever disagree, the site warns you and refuses to send. Someone who controlled the whole site could change both, which is why the checks against Etherscan and the Verus chain matter too.</p>
     <div class="steps-tabs" role="tablist" aria-label="Your browser">
       <button class="btn" role="tab" aria-selected="true" aria-controls="tab-chrome" id="t-chrome">Chrome · Brave · Edge</button>
       <button class="btn" role="tab" aria-selected="false" aria-controls="tab-firefox" id="t-firefox">Firefox</button>
@@ -48,7 +48,7 @@
         <li>Right-click anywhere on this page and choose <strong>Inspect</strong>. Or press <kbd>F12</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (<kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd> on Mac).</li>
         <li>A panel opens. Click the <strong>Elements</strong> tab at its top.</li>
         <li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on Mac) inside the panel and type <code>nati-bridge</code>.</li>
-        <li>You land on lines like <code>&lt;meta name="nati-bridge:nati-proxy" content="0x4f14…"&gt;</code>. Compare each address with the table above and with Etherscan.</li>
+        <li>You land on lines like <code>&lt;meta name="nati-bridge:nati-proxy" content="{{natiProxyShort}}"&gt;</code>. Compare each address with the table above and with Etherscan.</li>
         <li>Click the <strong>Console</strong> tab to see the same list printed as a table.</li>
       </ol>
     </div>
@@ -83,8 +83,8 @@
     <ul>
       <li><a href="/contracts.json">/contracts.json</a> and <a href="/.well-known/nati-bridge.json">/.well-known/nati-bridge.json</a>: the registry this site is built from, as data.</li>
       <li><a href="https://github.com/WeAreNati/NATIVERUSBridge/blob/main/contracts/CONTRACTS.md" rel="noopener">CONTRACTS.md on GitHub</a>: the same list in plain words, with its change history.</li>
-      <li><a href="https://etherscan.io/address/0x4f14E88B5037F0cA24348Fa707E4A7Ee5318d9d5#code" rel="noopener">The NATI proxy’s verified source on Etherscan</a>.</li>
-      <li>Any Verus node: <code>getcurrency iL62spNN42Vqdxh8H5nrfNe8d6Amsnfkdx</code> returns NATI.vETH, whose <code>nativecurrencyid.address</code> is the NATI proxy.</li>
+      <li><a href="https://etherscan.io/address/{{natiProxy}}#code" rel="noopener">The NATI proxy’s verified source on Etherscan</a>.</li>
+      <li>Any Verus node: <code>getcurrency {{natiVethIaddress}}</code> returns NATI.vETH, whose <code>nativecurrencyid.address</code> is the NATI proxy.</li>
     </ul>
   </main>
 

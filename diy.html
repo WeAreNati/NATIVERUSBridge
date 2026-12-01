@@ -50,7 +50,7 @@
 
     <h2 id="approve">2. Approve the proxy</h2>
     <ol class="flow">
-      <li>Open the NATI token’s <a id="link-token-write" href="#" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address in your browser’s address bar is <code id="addr-token"></code>.</li>
+      <li>Open the NATI token’s <a id="link-token-write" href="https://etherscan.io/address/{{natiToken}}#writeContract" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address in your browser’s address bar is <code id="addr-token">{{natiToken}}</code>.</li>
       <li>Click <strong>Connect to Web3</strong> and connect the wallet holding your NATI, on Ethereum mainnet.</li>
       <li>Open <strong>approve</strong>. Enter <code>spender</code> = <span id="addr-proxy-1"></span> and <code>amount</code> = your amount in wei from step 1.</li>
       <li>Click <strong>Write</strong> and confirm in your wallet. Wait for the transaction to succeed.</li>
@@ -58,7 +58,7 @@
 
     <h2 id="swap">3. Call swapToBridge</h2>
     <ol class="flow">
-      <li>Open the NATI proxy’s <a id="link-proxy-write" href="#" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address bar shows <code id="addr-proxy-2"></code>.</li>
+      <li>Open the NATI proxy’s <a id="link-proxy-write" href="https://etherscan.io/address/{{natiProxy}}#writeContract" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address bar shows <code id="addr-proxy-2">{{natiProxy}}</code>.</li>
       <li>Click <strong>Connect to Web3</strong> again if asked.</li>
       <li>Open <strong>swapToBridge</strong> and fill in every field exactly as in the table below.</li>
       <li>Click <strong>Write</strong>. Your wallet should show <strong>To</strong> = the NATI proxy and <strong>0.003 ETH</strong>. Confirm.</li>

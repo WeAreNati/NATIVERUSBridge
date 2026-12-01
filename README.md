@@ -12,12 +12,12 @@ keys and runs no server. Everything it sends to is listed in
 | Layer | What it does |
 |---|---|
 | **One registry** | Every address comes from `contracts/contracts.json`. A test fails if any source file hard-codes an address. The registry loader rejects malformed or inconsistent values at startup. |
-| **Locked registry** | CODEOWNERS plus the `main` branch ruleset require the owner's review for `contracts/`. Claude Code is denied write access to it. |
+| **Locked registry** | The `main` ruleset blocks direct pushes: every change is a pull request that must pass CI, including the on-chain check. CODEOWNERS marks `contracts/` for the owner; a required owner approval needs a second GitHub account, since nobody can approve their own pull request. Claude Code is denied write access to `contracts/`. |
 | **On-chain checks before every send** | Wallet on chain 1. Each contract's code hash matches the registry. The Verus chain confirms NATI.vETH maps to the proxy. If any of these fails, the site refuses to send. |
 | **Metadata in every page** | The build writes the contracts into each page's `<head>` as `nati-bridge:*` meta tags and a JSON block, so anyone can check them with Inspect. At runtime the app compares that metadata with its compiled registry; a mismatch blocks sending. |
 | **Same bytes as v1** | `tests/calldata.test.ts` rebuilds 8 real, successful v1 mainnet transactions (R- and i-addresses) and requires byte-identical calldata. |
 | **Review before signing** | Users see every check, every `swapToBridge` argument, and which "To" address their wallet should show. |
-| **Exact approvals** | Approves only the amount being bridged, and only when the existing allowance is too small. Gas is estimated, so a call that would revert is never sent. |
+| **Exact approvals** | Approves only the amount being bridged, and only when the existing allowance is too small. Gas is estimated first, so a call that would fail is not sent. |
 | **Strict headers** | Content-Security-Policy with no inline scripts, `frame-ancestors 'none'` everywhere except `/embed`, no referrer. See `vercel.json`. |
 | **Small supply chain** | One runtime dependency (`ethers`). pnpm refuses versions under 14 days old, provenance downgrades, git dependencies and install scripts. CI audits on every PR. |
 | **Daily on-chain watch** | CI re-verifies the registry against Ethereum and Verus every day (`scripts/verify-onchain.mjs`). |

@@ -1,5 +1,6 @@
 # Changes to where money goes, how the site is served, or how it is checked
-# need the owner's review. Enforced by the branch ruleset on main.
+# need the owner's review. Required approval needs a second account (nobody can
+# approve their own PR); until then the main ruleset requires a PR and green CI.
 /contracts/              @WeAreNati
 /vercel.json             @WeAreNati
 /.github/                @WeAreNati
