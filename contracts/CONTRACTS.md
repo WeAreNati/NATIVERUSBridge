@@ -61,7 +61,9 @@ These are Verus i-addresses written as 20-byte hex. They are **IDs, not token co
   `getcurrency iL62spNN42Vqdxh8H5nrfNe8d6Amsnfkdx`. Its `nativecurrencyid.address` is the
   NATI proxy address above.
 - **The code has not changed.** Hash the result of `eth_getCode` for each address and compare
-  it with the table.
+  it with the table. The Verus bridge delegator is upgradeable by Verus notary vote: its code
+  hash pins the delegator itself, not the logic it forwards to, so an upgrade by vote does not
+  change it.
 - **The source is public.** The proxy is verified on Etherscan as `NATI_BRIDGE`
   (Solidity 0.8.24). It has no owner and no admin functions, so nobody can change it.
 
@@ -70,7 +72,8 @@ These are Verus i-addresses written as 20-byte hex. They are **IDs, not token co
 These addresses decide where people's money goes. A change needs:
 
 1. A pull request (never a direct push to `main`)
-2. Review and approval by the code owner
+2. Passing CI, including the on-chain check. Owner approval becomes a required step once a
+   second GitHub account is added, since nobody can approve their own pull request.
 3. Re-verification by the checks above, with the new date and block number recorded here
 
 `contracts.json` and this page must always agree. CI fails the build if they don't.
