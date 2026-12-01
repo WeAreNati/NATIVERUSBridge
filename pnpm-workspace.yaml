@@ -1,0 +1,14 @@
+# Supply-chain policy for a site that asks people to sign token approvals.
+# - Never install a version published less than 14 days ago.
+# - Refuse packages whose provenance got weaker than an earlier version.
+# - Refuse git/tarball dependencies anywhere in the tree.
+# - No dependency may run an install script (strictDepBuilds with an empty allowBuilds).
+minimumReleaseAge: 20160
+minimumReleaseAgeStrict: true
+trustPolicy: no-downgrade
+# Old versions (30+ days) are exempt from the trust check: a takeover would have surfaced by then.
+trustPolicyIgnoreAfter: 43200
+blockExoticSubdeps: true
+strictDepBuilds: true
+verifyDepsBeforeRun: error
+allowBuilds: {}

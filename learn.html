@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the NATI Bridge Works</title>
+  <meta name="description" content="Why NATI uses a proxy to reach Verus, what each step of the bridge does, and how to bring NATI back to Ethereum.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/verus-icon-white.svg" alt="" width="26" height="26">NATI ⇄ Verus</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Bridge</a>
+        <a href="/learn" aria-current="page">How it works</a>
+        <a href="/verify">Verify</a>
+        <a href="/diy">Do it yourself</a>
+        <a href="https://illuminaticoin.io" rel="noopener">illuminaticoin.io ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow page">
+    <p class="eyebrow">How it works</p>
+    <h1>From Ethereum to Verus and back</h1>
+    <p class="lead">The Verus-Ethereum bridge is run by the Verus network itself. No company holds the funds: Verus notaries, who run both a Verus and an Ethereum node, must agree before anything moves. NATI uses that bridge through one small extra contract, the NATI proxy.</p>
+
+    <h2 id="why-proxy">Why NATI needs a proxy</h2>
+    <p>Verus stores every amount as a whole number of units with 8 decimal places, which caps any single currency at roughly 92 billion coins. NATI has a supply of around 33 trillion, which is far too large to map one to one.</p>
+    <p>The NATI proxy solves this by scaling. It locks your NATI and creates <strong>1 proxy unit for every 10,000 NATI</strong>. Those units are what cross the bridge, and on Verus they are called <strong>NATI.vETH</strong>. The proxy can hold at most 3.3 billion units, which covers 33 trillion NATI.</p>
+    <p>The proxy contract has no owner and no admin functions. Nobody, including the NATI team, can change it, pause it, or move the NATI it holds. Its source is <a href="https://etherscan.io/address/0x4f14E88B5037F0cA24348Fa707E4A7Ee5318d9d5#code" rel="noopener">verified on Etherscan</a>.</p>
+
+    <h2 id="steps">What happens when you bridge</h2>
+    <ol class="flow">
+      <li><strong>Approve.</strong> Your wallet allows the NATI proxy to take exactly the amount you are bridging, and nothing more. If you already approved enough, this step is skipped.</li>
+      <li><strong>Swap to bridge.</strong> You call <code>swapToBridge</code> on the proxy with 0.003 ETH. The proxy takes your NATI, locks it, creates the matching NATI.vETH units, and hands them to the official Verus bridge contract with your Verus address.</li>
+      <li><strong>Notarization.</strong> Verus notaries confirm the Ethereum transaction. This usually takes under an hour, sometimes longer when either network is busy.</li>
+      <li><strong>Arrival.</strong> NATI.vETH appears at your Verus address. You can hold it, send it, or convert it in Verus DeFi baskets.</li>
+    </ol>
+
+    <h2 id="back">Bringing NATI back to Ethereum</h2>
+    <p>Send your NATI.vETH from Verus to an Ethereum address through the Verus bridge, for example with Verus Desktop. When the transfer is imported on Ethereum, the proxy destroys the NATI.vETH units and releases <strong>10,000 NATI per unit</strong> to that Ethereum address. This return path is in active use: you can see it as <code>Bridged</code> events with <code>fromEthereumToVerus = false</code> on the proxy’s Etherscan page.</p>
+
+    <h2 id="why">Why bridge to Verus</h2>
+    <div class="cards">
+      <div class="card"><h3>No Ethereum gas</h3><p>Moving NATI.vETH on Verus costs a tiny VRSC fee, not Ethereum gas.</p></div>
+      <div class="card"><h3>No front-running</h3><p>Verus DeFi settles all conversions in a block together at one price, so MEV bots cannot jump ahead of you.</p></div>
+      <div class="card"><h3>VerusID</h3><p>Receive at a readable VerusID with revoke and recover powers, instead of a bare key.</p></div>
+    </div>
+
+    <h2 id="safety">Staying safe</h2>
+    <ul>
+      <li>Send to a Verus address <strong>you control</strong>. An exchange deposit address may not credit bridged tokens.</li>
+      <li>For a VerusID, use its <strong>i-address</strong> (it starts with <code>i</code>), not its name. Verus Desktop shows it on the identity page.</li>
+      <li>Never send NATI straight to the proxy contract. Only <code>swapToBridge</code> credits you; tokens sent directly are stuck forever.</li>
+      <li>Only use this site at <strong>nativerusbridge.com</strong>, or embedded on illuminaticoin.io. Check the <a href="/verify">contract addresses</a> before you sign.</li>
+    </ul>
+
+    <h2 id="faq">Questions</h2>
+    <h3>How long does it take?</h3>
+    <p>Your Ethereum transaction confirms in about a minute. The Verus side usually completes in under an hour, sometimes longer.</p>
+    <h3>What does it cost?</h3>
+    <p>A fixed 0.003 ETH bridge fee, paid to the Verus bridge, plus normal Ethereum gas for the approval and the bridge transaction.</p>
+    <h3>Why must the amount be a multiple of 0.0001 NATI?</h3>
+    <p>Verus amounts have 8 decimal places. After dividing by 10,000, anything smaller than 0.0001 NATI would be lost, so the proxy rejects it.</p>
+    <h3>Is there a limit?</h3>
+    <p>The proxy holds at most 3.3 billion NATI.vETH (33 trillion NATI). The <a href="/verify">Verify</a> page shows how much room is left right now.</p>
+    <h3>What if my transaction fails?</h3>
+    <p>A failed transaction changes nothing except the gas you paid. Your NATI stays in your wallet. The site estimates each transaction first, so a call that would fail is not sent.</p>
+    <h3>Where can I learn more about Verus?</h3>
+    <p>The community wiki explains <a href="https://wiki.autobb.app/concepts/bridge-and-crosschain/" rel="noopener">the Verus-Ethereum bridge</a>, <a href="https://wiki.autobb.app/concepts/identity-system/" rel="noopener">VerusIDs and addresses</a>, and <a href="https://wiki.autobb.app/getting-started/installation/" rel="noopener">how to install a Verus wallet</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>The only contracts this site uses</strong>
+      <div class="contracts" id="footer-contracts"></div>
+      <p>Source: <a href="https://github.com/WeAreNati/NATIVERUSBridge" rel="noopener">github.com/WeAreNati/NATIVERUSBridge</a> · Contract list: <a href="/contracts.json">/contracts.json</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/learn.ts"></script>
+</body>
+</html>

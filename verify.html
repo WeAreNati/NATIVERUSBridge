@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify NATI Bridge Contracts</title>
+  <meta name="description" content="Check every contract the NATI bridge uses: on-chain, on the Verus chain, and in this page's own source with Inspect.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/verus-icon-white.svg" alt="" width="26" height="26">NATI ⇄ Verus</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Bridge</a>
+        <a href="/learn">How it works</a>
+        <a href="/verify" aria-current="page">Verify</a>
+        <a href="/diy">Do it yourself</a>
+        <a href="https://illuminaticoin.io" rel="noopener">illuminaticoin.io ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow page">
+    <p class="eyebrow">Don’t trust, verify</p>
+    <h1>Verify the contracts</h1>
+    <p class="lead">These are the only contracts this site ever sends to. Check them here, in this page’s own source code, on Etherscan, and on the Verus chain. They should all agree.</p>
+
+    <h2 id="contracts">The contracts</h2>
+    <div class="table-scroll" id="contract-table"></div>
+
+    <h2 id="live">Live checks</h2>
+    <p>Your browser runs these checks right now, against a public Ethereum node and the Verus API. The bridge runs the same checks through your wallet before every send.</p>
+    <ul class="checks" id="live-checks"><li class="check warn"><span class="mark">…</span><span><strong>Running checks…</strong></span></li></ul>
+    <div id="backing"></div>
+
+    <h2 id="inspect">Check with Inspect</h2>
+    <p>The contract list is also written into the hidden part of every page on this site, the <code>&lt;head&gt;</code>. It is generated from the same file the site’s code is built from. If someone altered the page, the site notices and refuses to send.</p>
+    <div class="steps-tabs" role="tablist" aria-label="Your browser">
+      <button class="btn" role="tab" aria-selected="true" aria-controls="tab-chrome" id="t-chrome">Chrome · Brave · Edge</button>
+      <button class="btn" role="tab" aria-selected="false" aria-controls="tab-firefox" id="t-firefox">Firefox</button>
+      <button class="btn" role="tab" aria-selected="false" aria-controls="tab-safari" id="t-safari">Safari</button>
+      <button class="btn" role="tab" aria-selected="false" aria-controls="tab-phone" id="t-phone">Phone</button>
+    </div>
+    <div role="tabpanel" id="tab-chrome" aria-labelledby="t-chrome">
+      <ol class="flow">
+        <li>Right-click anywhere on this page and choose <strong>Inspect</strong>. Or press <kbd>F12</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (<kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd> on Mac).</li>
+        <li>A panel opens. Click the <strong>Elements</strong> tab at its top.</li>
+        <li>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on Mac) inside the panel and type <code>nati-bridge</code>.</li>
+        <li>You land on lines like <code>&lt;meta name="nati-bridge:nati-proxy" content="0x4f14…"&gt;</code>. Compare each address with the table above and with Etherscan.</li>
+        <li>Click the <strong>Console</strong> tab to see the same list printed as a table.</li>
+      </ol>
+    </div>
+    <div role="tabpanel" id="tab-firefox" aria-labelledby="t-firefox" hidden>
+      <ol class="flow">
+        <li>Right-click anywhere on this page and choose <strong>Inspect</strong>. Or press <kbd>F12</kbd>, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> (<kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd> on Mac).</li>
+        <li>Click the <strong>Inspector</strong> tab.</li>
+        <li>Click the <strong>Search HTML</strong> box at the top left of the panel and type <code>nati-bridge</code>. Press <kbd>Enter</kbd> to step through each match.</li>
+        <li>Compare each <code>content="0x…"</code> value with the table above and with Etherscan.</li>
+        <li>Click the <strong>Console</strong> tab to see the same list printed as a table.</li>
+      </ol>
+    </div>
+    <div role="tabpanel" id="tab-safari" aria-labelledby="t-safari" hidden>
+      <ol class="flow">
+        <li>First turn on developer tools: <strong>Safari → Settings → Advanced</strong>, then tick <strong>Show features for web developers</strong>.</li>
+        <li>Right-click anywhere on this page and choose <strong>Inspect Element</strong>, or press <kbd>⌘</kbd>+<kbd>⌥</kbd>+<kbd>I</kbd>.</li>
+        <li>In the <strong>Elements</strong> tab, press <kbd>⌘</kbd>+<kbd>F</kbd> and type <code>nati-bridge</code>.</li>
+        <li>Compare each <code>content="0x…"</code> value with the table above and with Etherscan.</li>
+        <li>Click the <strong>Console</strong> tab to see the same list printed as a table.</li>
+      </ol>
+    </div>
+    <div role="tabpanel" id="tab-phone" aria-labelledby="t-phone" hidden>
+      <ol class="flow">
+        <li>Phone browsers have no Inspect panel. Open <a href="/contracts.json">/contracts.json</a> instead: it is the exact file the site is built from.</li>
+        <li>For the page source itself, use a computer and follow one of the other tabs.</li>
+        <li>Whatever device you use, the last check is your wallet: before you confirm, the <strong>To</strong> address it shows must be the NATI token (for the approval) or the NATI proxy (for the bridge step).</li>
+      </ol>
+    </div>
+    <p class="warning-box"><strong>Never paste code into the Console</strong> because someone told you to, even if they say it is to “verify” something. Pasted code can take your funds. Looking is safe; pasting is not.</p>
+
+    <h2 id="sources">Other places to check</h2>
+    <ul>
+      <li><a href="/contracts.json">/contracts.json</a> and <a href="/.well-known/nati-bridge.json">/.well-known/nati-bridge.json</a>: the registry this site is built from, as data.</li>
+      <li><a href="https://github.com/WeAreNati/NATIVERUSBridge/blob/main/contracts/CONTRACTS.md" rel="noopener">CONTRACTS.md on GitHub</a>: the same list in plain words, with its change history.</li>
+      <li><a href="https://etherscan.io/address/0x4f14E88B5037F0cA24348Fa707E4A7Ee5318d9d5#code" rel="noopener">The NATI proxy’s verified source on Etherscan</a>.</li>
+      <li>Any Verus node: <code>getcurrency iL62spNN42Vqdxh8H5nrfNe8d6Amsnfkdx</code> returns NATI.vETH, whose <code>nativecurrencyid.address</code> is the NATI proxy.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>The only contracts this site uses</strong>
+      <div class="contracts" id="footer-contracts"></div>
+      <p>Source: <a href="https://github.com/WeAreNati/NATIVERUSBridge" rel="noopener">github.com/WeAreNati/NATIVERUSBridge</a> · Contract list: <a href="/contracts.json">/contracts.json</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/verify.ts"></script>
+</body>
+</html>

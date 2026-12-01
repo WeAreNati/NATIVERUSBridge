@@ -1,0 +1,62 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Daily: catch any change on-chain (e.g. a Verus bridge upgrade) before users do.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm exec vite build
+      - name: Built pages carry the contract metadata and no inline scripts
+        run: |
+          for f in dist/*.html; do
+            grep -q 'name="nati-bridge:nati-proxy"' "$f" || { echo "::error::$f is missing contract metadata"; exit 1; }
+            if grep -oE '<script[^>]*>' "$f" | grep -v 'type="application/json"' | grep -vq ' src='; then
+              echo "::error::$f has an inline script (breaks the CSP)"; exit 1
+            fi
+          done
+          cmp contracts/contracts.json dist/contracts.json
+      - run: pnpm audit --audit-level=moderate
+
+  onchain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: corepack enable pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Registry still matches Ethereum and Verus
+        run: node scripts/verify-onchain.mjs

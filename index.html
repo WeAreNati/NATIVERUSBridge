@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NATI ⇄ Verus Bridge</title>
+  <meta name="description" content="Bridge NATI from Ethereum to the Verus blockchain as NATI.vETH. Public contracts, verified before every send.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/Titling-Gothic-FB-Wide-Bold.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/verus-icon-white.svg" alt="" width="26" height="26">NATI ⇄ Verus</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/" aria-current="page">Bridge</a>
+        <a href="/learn">How it works</a>
+        <a href="/verify">Verify</a>
+        <a href="/diy">Do it yourself</a>
+        <a href="https://illuminaticoin.io" rel="noopener">illuminaticoin.io ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Ethereum → Verus</p>
+        <h1>Bridge NATI to Verus</h1>
+        <p class="lead">Move NATI from Ethereum to the Verus blockchain, where it lives as NATI.vETH. No company holds your tokens: your NATI is locked in a public contract nobody can change, and Verus’s own notaries carry the transfer across.</p>
+        <ul class="facts">
+          <li>10,000 NATI becomes 1 NATI.vETH, and the same rate applies on the way back.</li>
+          <li>0.003 ETH bridge fee plus Ethereum gas.</li>
+          <li>Every contract is checked on-chain before your wallet opens.</li>
+        </ul>
+      </div>
+      <div id="bridge"><noscript><p class="alert">The bridge needs JavaScript. You can also <a href="/diy">bridge by hand on Etherscan</a>.</p></noscript></div>
+    </div>
+
+    <section class="cards" aria-label="Learn more">
+      <div class="card">
+        <h3>Why Verus</h3>
+        <p>On Verus, NATI.vETH moves for a tiny VRSC fee instead of Ethereum gas, and Verus’s built-in DeFi settles every conversion in a block at one price, so bots can’t front-run you.</p>
+        <p><a href="/learn#why">Why bridge →</a></p>
+      </div>
+      <div class="card">
+        <h3>How it works</h3>
+        <p>Why there is a proxy, what each step does, and how to bring NATI back to Ethereum.</p>
+        <p><a href="/learn">How it works →</a></p>
+      </div>
+      <div class="card">
+        <h3>Verify everything</h3>
+        <p>Check the contracts yourself: on this page’s source with Inspect, on Etherscan, and on the Verus chain.</p>
+        <p><a href="/verify">Verify →</a></p>
+      </div>
+      <div class="card">
+        <h3>No website needed</h3>
+        <p>Prefer not to trust a website? Call the contracts directly on Etherscan with our step-by-step guide.</p>
+        <p><a href="/diy">Do it yourself →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>The only contracts this site uses</strong>
+      <div class="contracts" id="footer-contracts"></div>
+      <p>Source: <a href="https://github.com/WeAreNati/NATIVERUSBridge" rel="noopener">github.com/WeAreNati/NATIVERUSBridge</a> · Contract list: <a href="/contracts.json">/contracts.json</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/main.ts"></script>
+</body>
+</html>
