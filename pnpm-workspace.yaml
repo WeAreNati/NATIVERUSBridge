@@ -1,3 +1,7 @@
+# Only the site itself is a package. holding/ is deployed separately and is not part of the build.
+packages:
+  - '!holding'
+
 # Supply-chain policy for a site that asks people to sign token approvals.
 # - Never install a version published less than 14 days ago.
 # - Refuse packages whose provenance got weaker than an earlier version.

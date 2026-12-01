@@ -1,0 +1,103 @@
+/* Holding page: same tokens and fonts as illuminaticoin.io and the v2 bridge. No scripts. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-roman.var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tilting';
+  src: url('/fonts/Titling-Gothic-FB-Wide-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: rgb(7, 7, 7);
+  --fg: rgb(240, 240, 240);
+  --muted: rgba(240, 240, 240, .6);
+  --line: rgb(65, 65, 65);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 'Inter', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 16px 24px;
+  gap: 18px;
+}
+
+.triangle {
+  width: min(42vw, 200px);
+  height: auto;
+  margin-bottom: 12px;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5;
+  animation: breathe 6s ease-in-out infinite;
+}
+.triangle polygon + polygon { stroke: var(--line); }
+
+@keyframes breathe {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+
+.eyebrow {
+  margin: 0;
+  font: bold .78rem/1 'Tilting', Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  max-width: 14ch;
+  font: bold clamp(2rem, 7vw, 4rem)/1.08 'Tilting', Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+.notice {
+  margin: 14px 0 0;
+  max-width: 34rem;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+footer {
+  padding: 20px 16px 28px;
+  text-align: center;
+  font: bold .7rem/1 'Tilting', Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .triangle { animation: none; opacity: 1; }
+}
