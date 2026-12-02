@@ -1,22 +1,11 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# production
-/build
-
-# misc
+node_modules/
+dist/
+.vercel/
+.env*
+!.env.example
 .DS_Store
+*.log
+coverage/
 
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-package-lock.json
-yarn.lock
+# Personal Claude notes for this machine
+CLAUDE.local.md

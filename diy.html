@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge NATI on Etherscan</title>
+  <meta name="description" content="Bridge NATI to Verus without this website: call the public contracts directly on Etherscan, step by step.">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/verus-icon-white.svg" alt="" width="26" height="26">NATI ⇄ Verus</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Bridge</a>
+        <a href="/learn">How it works</a>
+        <a href="/verify">Verify</a>
+        <a href="/diy" aria-current="page">Do it yourself</a>
+        <a href="https://illuminaticoin.io" rel="noopener">illuminaticoin.io ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap narrow page">
+    <p class="eyebrow">Advanced · No website needed</p>
+    <h1>Bridge NATI on Etherscan</h1>
+    <p class="lead">The bridge is just two public contract calls. You can make them yourself on Etherscan, without trusting this site’s code. This page explains exactly what to enter.</p>
+
+    <div class="warning-box">
+      <p><strong>You take full responsibility.</strong> This site’s safety checks do not run when you call contracts by hand. A wrong value can lose your NATI permanently:</p>
+      <ul>
+        <li>A wrong <code>bridgeAddress</code> lets that address <strong>take your tokens</strong>.</li>
+        <li>A wrong <code>addressTo</code> sends NATI.vETH to someone else, or to nobody.</li>
+        <li>Sending NATI directly to the proxy, instead of calling <code>swapToBridge</code>, locks it forever.</li>
+      </ul>
+      <p>If you are unsure about any step, use <a href="/">the bridge</a> instead.</p>
+    </div>
+
+    <h2 id="convert">1. Convert your details</h2>
+    <p>Etherscan needs your Verus address as 20-byte hex and your amount in wei. This converter runs only in your browser. It sends nothing anywhere.</p>
+    <div class="tool">
+      <label for="diy-address"><strong>Your Verus address</strong> (R… or i…)</label>
+      <input id="diy-address" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="R… or i…">
+      <p class="hint" id="diy-address-out" aria-live="polite"></p>
+      <label for="diy-amount"><strong>Amount of NATI</strong></label>
+      <input id="diy-amount" inputmode="decimal" autocomplete="off" placeholder="0">
+      <p class="hint" id="diy-amount-out" aria-live="polite"></p>
+    </div>
+
+    <h2 id="approve">2. Approve the proxy</h2>
+    <ol class="flow">
+      <li>Open the NATI token’s <a id="link-token-write" href="https://etherscan.io/address/{{natiToken}}#writeContract" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address in your browser’s address bar is <code id="addr-token">{{natiToken}}</code>.</li>
+      <li>Click <strong>Connect to Web3</strong> and connect the wallet holding your NATI, on Ethereum mainnet.</li>
+      <li>Open <strong>approve</strong>. Enter <code>spender</code> = <span id="addr-proxy-1"></span> and <code>amount</code> = your amount in wei from step 1.</li>
+      <li>Click <strong>Write</strong> and confirm in your wallet. Wait for the transaction to succeed.</li>
+    </ol>
+
+    <h2 id="swap">3. Call swapToBridge</h2>
+    <ol class="flow">
+      <li>Open the NATI proxy’s <a id="link-proxy-write" href="https://etherscan.io/address/{{natiProxy}}#writeContract" rel="noopener" target="_blank">Write Contract page on Etherscan</a>. Check the address bar shows <code id="addr-proxy-2">{{natiProxy}}</code>.</li>
+      <li>Click <strong>Connect to Web3</strong> again if asked.</li>
+      <li>Open <strong>swapToBridge</strong> and fill in every field exactly as in the table below.</li>
+      <li>Click <strong>Write</strong>. Your wallet should show <strong>To</strong> = the NATI proxy and <strong>0.003 ETH</strong>. Confirm.</li>
+      <li>Wait for it to succeed on Etherscan. NATI.vETH usually reaches your Verus address within an hour.</li>
+    </ol>
+    <div class="table-scroll" id="swap-table"></div>
+
+    <h2 id="mistakes">Common mistakes</h2>
+    <ul>
+      <li><strong>Amount not a multiple of 0.0001 NATI.</strong> The call reverts. Use the converter: it tells you the nearest valid amount.</li>
+      <li><strong>Wrong payable amount.</strong> It must be exactly <code>0.003</code> ETH, or the call reverts.</li>
+      <li><strong>Approval smaller than the swap amount.</strong> The call reverts. Approve at least the amount you swap.</li>
+      <li><strong>Using a VerusID name.</strong> Use its i-address instead, and set <code>addressType</code> to 4.</li>
+      <li><strong>Mixing up Bridge.vETH.</strong> <code>destinationCurrency</code> is the Bridge.vETH <em>currency ID</em> below, not the Bridge.vETH ERC-20 token contract.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>The only contracts this site uses</strong>
+      <div class="contracts" id="footer-contracts"></div>
+      <p>Source: <a href="https://github.com/WeAreNati/NATIVERUSBridge" rel="noopener">github.com/WeAreNati/NATIVERUSBridge</a> · Contract list: <a href="/contracts.json">/contracts.json</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/src/pages/diy.ts"></script>
+</body>
+</html>

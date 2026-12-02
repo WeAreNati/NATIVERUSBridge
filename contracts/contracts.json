@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "network": {
+    "name": "Ethereum mainnet",
+    "chainId": 1
+  },
+  "verified": {
+    "date": "2026-12-01",
+    "ethereumBlock": 26536687,
+    "method": "eth_getCode keccak256 per address; Verus getcurrency NATI.vETH -> nativecurrencyid; base58check i-address <-> hex round trip"
+  },
+  "contracts": {
+    "natiToken": {
+      "name": "IlluminatiCoin (NATI) ERC-20",
+      "address": "0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF",
+      "codeHash": "0x87a829c7e2eeabc66e7c633231a4ff2e94103f56d7aa8110ec83a1ec3c6359b9",
+      "role": "The token users hold. Users approve natiProxy to pull exactly the amount they bridge."
+    },
+    "natiProxy": {
+      "name": "NATI_BRIDGE proxy (_PROXY_NATI_)",
+      "address": "0x4f14E88B5037F0cA24348Fa707E4A7Ee5318d9d5",
+      "codeHash": "0x3b85dee67b8c3a335bdd39de7664505dfad3fe849f56f140d9a85248709868f8",
+      "role": "Locks NATI and mints 1 proxy token per 10,000 NATI, then sends it to the Verus bridge. Call swapToBridge here.",
+      "verusCurrency": {
+        "name": "NATI.vETH",
+        "iaddress": "iL62spNN42Vqdxh8H5nrfNe8d6Amsnfkdx",
+        "hex": "0xb639264fC9F2C86F922853285BC1c18d128609e4"
+      },
+      "ratio": 10000,
+      "capProxyUnits": "3300000000000000000000000000"
+    },
+    "verusDelegator": {
+      "name": "Verus-Ethereum bridge delegator",
+      "address": "0x71518580f36FeCEFfE0721F06bA4703218cD7F63",
+      "codeHash": "0x8cc428c2e919c93f49ce67cadcd4b851ec40d5c8bee02cab9949e25a2d3f3dbe",
+      "role": "The official Verus bridge contract. Passed as bridgeAddress. Any other value here lets that address take your tokens."
+    }
+  },
+  "verusCurrencyIds": {
+    "bridgeVeth": {
+      "name": "Bridge.vETH",
+      "iaddress": "i3f7tSctFkiPpiedY8QR5Tep9p4qDVebDx",
+      "hex": "0x0200EbbD26467B866120D84A0d37c82CdE0acAEB",
+      "note": "Currency ID, not the Bridge.vETH ERC-20 token contract."
+    },
+    "veth": {
+      "name": "vETH",
+      "iaddress": "i9nwxtKuVYX4MSbeULLiK2ttVi6rUEhh4X",
+      "hex": "0x454CB83913D688795E237837d30258d11ea7c752"
+    }
+  },
+  "swapToBridge": {
+    "contract": "natiProxy",
+    "signature": "swapToBridge(uint256,address,uint8,address,address,address)",
+    "args": {
+      "bridgeAddress": "verusDelegator",
+      "destinationCurrency": "bridgeVeth",
+      "feecurrencyid": "veth"
+    },
+    "msgValueWei": "3000000000000000",
+    "amountStepWei": "100000000000000",
+    "addressTypes": {
+      "R": 2,
+      "i": 4
+    }
+  }
+}

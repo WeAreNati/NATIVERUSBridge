@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(contracts/**)",
+      "Edit(**/contracts/contracts.json)",
+      "Edit(**/contracts/CONTRACTS.md)"
+    ]
+  }
+}

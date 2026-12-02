@@ -1,0 +1,6 @@
+{
+  "name": "nati-bridge-holding",
+  "private": true,
+  "description": "Static holding page for nativerusbridge.com. No dependencies, no build.",
+  "engines": { "node": "24.x" }
+}
